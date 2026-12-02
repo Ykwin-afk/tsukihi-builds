@@ -4,14 +4,13 @@
   "version": "1.0.0",
   "identifier": "com.tsukihi.app",
   "build": {
-    "frontendDist": "../www"
+    "frontendDist": "https://vercel.app"
   },
   "app": {
     "withGlobalTauri": false,
     "windows": [
       {
         "title": "Tsukihi",
-        "url": "https://vercel.app",
         "width": 1280,
         "height": 800,
         "minWidth": 960,
