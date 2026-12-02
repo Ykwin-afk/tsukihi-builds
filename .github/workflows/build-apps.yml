@@ -60,15 +60,26 @@ jobs:
       - name: Instalar dependencias Capacitor
         run: npm install
 
-      - name: Criar projeto Android e gerar icones
+      - name: Criar projeto Android e aplicar icone
         run: |
           npx cap add android
           if [ -f "icon.png" ]; then
-            mkdir -p assets
-            cp icon.png assets/icon-only.png
-            cp icon.png assets/icon-foreground.png
-            cp icon.png assets/splash.png
-            npx capacitor-assets generate --android --iconBackgroundColor '#09090b' --splashBackgroundColor '#09090b'
+            convert icon.png -resize 48x48 PNG32:android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+            convert icon.png -resize 48x48 PNG32:android/app/src/main/res/mipmap-mdpi/ic_launcher_round.png
+            convert icon.png -resize 108x108 PNG32:android/app/src/main/res/mipmap-mdpi/ic_launcher_foreground.png
+            convert icon.png -resize 72x72 PNG32:android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+            convert icon.png -resize 72x72 PNG32:android/app/src/main/res/mipmap-hdpi/ic_launcher_round.png
+            convert icon.png -resize 162x162 PNG32:android/app/src/main/res/mipmap-hdpi/ic_launcher_foreground.png
+            convert icon.png -resize 96x96 PNG32:android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+            convert icon.png -resize 96x96 PNG32:android/app/src/main/res/mipmap-xhdpi/ic_launcher_round.png
+            convert icon.png -resize 216x216 PNG32:android/app/src/main/res/mipmap-xhdpi/ic_launcher_foreground.png
+            convert icon.png -resize 144x144 PNG32:android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+            convert icon.png -resize 144x144 PNG32:android/app/src/main/res/mipmap-xxhdpi/ic_launcher_round.png
+            convert icon.png -resize 324x324 PNG32:android/app/src/main/res/mipmap-xxhdpi/ic_launcher_foreground.png
+            convert icon.png -resize 192x192 PNG32:android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+            convert icon.png -resize 192x192 PNG32:android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png
+            convert icon.png -resize 432x432 PNG32:android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
+            convert icon.png -resize 512x512 PNG32:android/app/src/main/res/drawable/splash.png
           fi
           npx cap sync android
 
@@ -128,3 +139,4 @@ jobs:
         with:
           name: Tsukihi-Windows-EXE
           path: src-tauri/target/release/bundle/nsis/*.exe
+
