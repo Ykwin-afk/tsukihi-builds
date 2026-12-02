@@ -60,9 +60,16 @@ jobs:
       - name: Instalar dependencias Capacitor
         run: npm install
 
-      - name: Criar projeto Android e sincronizar
+      - name: Criar projeto Android e gerar icones
         run: |
           npx cap add android
+          if [ -f "icon.png" ]; then
+            mkdir -p assets
+            cp icon.png assets/icon-only.png
+            cp icon.png assets/icon-foreground.png
+            cp icon.png assets/splash.png
+            npx capacitor-assets generate --android --iconBackgroundColor '#09090b' --splashBackgroundColor '#09090b'
+          fi
           npx cap sync android
 
       - name: Compilar APK
@@ -96,11 +103,14 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
-      - name: Gerar icone padrao se nao existir
+      - name: Gerar icone Windows a partir de icon.png
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path src-tauri/icons | Out-Null
-          if (!(Test-Path "src-tauri/icons/icon.ico")) {
+          npm install
+          if (Test-Path "icon.png") {
+            npx @tauri-apps/cli icon icon.png
+          } else {
+            New-Item -ItemType Directory -Force -Path src-tauri/icons | Out-Null
             node -e "const fs=require('fs'); const buf=Buffer.alloc(22); buf.writeUInt16LE(1,2); fs.writeFileSync('src-tauri/icons/icon.ico', buf);"
           }
 
