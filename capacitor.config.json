@@ -1,0 +1,34 @@
+{
+  "appId": "com.tsukihi.app",
+  "appName": "Tsukihi",
+  "webDir": "www",
+  "server": {
+    "url": "https://vercel.app",
+    "cleartext": false,
+    "allowNavigation": [
+      "tsukihi-app.vercel.app",
+      "://onrender.com",
+      "*.supabase.co",
+      "s4.anilist.co",
+      "archive.org",
+      "*.archive.org"
+    ]
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1500,
+      "backgroundColor": "#09090b",
+      "showSpinner": true,
+      "spinnerColor": "#f472b6"
+    },
+    "StatusBar": {
+      "style": "DARK",
+      "backgroundColor": "#09090b"
+    }
+  }
+}
