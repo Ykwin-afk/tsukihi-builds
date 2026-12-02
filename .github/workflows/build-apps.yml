@@ -7,11 +7,46 @@ on:
       - 'v*'
 
 jobs:
+  build-frontend:
+    name: Compilar Frontend (tsukihi-app)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar codigo do tsukihi-app
+        uses: actions/checkout@v4
+        with:
+          repository: Ykwin-afk/tsukihi-app
+          token: ${{ secrets.APP_REPO_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar dependencias e gerar dist
+        env:
+          VITE_SUPABASE_URL: https://supabase.co
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          npm ci || npm install
+          npm run build
+
+      - name: Salvar dist compilado para APK e EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: tsukihi-web-dist
+          path: dist/
+
   build-android:
     name: Build Android APK
+    needs: build-frontend
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Baixar dist compilado
+        uses: actions/download-artifact@v4
+        with:
+          name: tsukihi-web-dist
+          path: dist
 
       - uses: actions/setup-node@v4
         with:
@@ -30,7 +65,7 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Compilar APK Debug/Assinado para instalacao direta
+      - name: Compilar APK
         run: |
           cd android
           chmod +x gradlew
@@ -44,9 +79,16 @@ jobs:
 
   build-windows:
     name: Build Windows EXE
+    needs: build-frontend
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Baixar dist compilado
+        uses: actions/download-artifact@v4
+        with:
+          name: tsukihi-web-dist
+          path: dist
 
       - uses: actions/setup-node@v4
         with:
@@ -59,7 +101,6 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path src-tauri/icons | Out-Null
           if (!(Test-Path "src-tauri/icons/icon.ico")) {
-            # Baixa um icone base ou gera via Node caso voce ainda nao tenha subido o seu
             node -e "const fs=require('fs'); const buf=Buffer.alloc(22); buf.writeUInt16LE(1,2); fs.writeFileSync('src-tauri/icons/icon.ico', buf);"
           }
 
