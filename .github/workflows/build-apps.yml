@@ -21,11 +21,12 @@ jobs:
         with:
           node-version: 20
 
-      - name: Instalar dependencias e gerar dist
-        env:
-          VITE_SUPABASE_URL: https://supabase.co
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+      - name: Configurar .env.production e compilar dist
         run: |
+          cat << 'EOF' > .env.production
+          VITE_SUPABASE_URL=https://supabase.co
+          VITE_SUPABASE_ANON_KEY=sb_publishable_vbSrcwIAy_9kac-HA1vUig_b6lPbtUD
+          EOF
           npm ci || npm install
           npm run build
 
