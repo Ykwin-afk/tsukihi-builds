@@ -23,7 +23,7 @@ jobs:
 
       - name: Configurar .env.production e compilar dist
         run: |
-          printf "VITE_SUPABASE_URL=https://supabase.co\nVITE_SUPABASE_ANON_KEY=sb_publishable_vbSrcwIAy_9kac-HA1vUig_b6lPbtUD\nVITE_ROUTER_MODE=hash\n" > .env.production
+          printf "VITE_SUPABASE_URL=https://gmljbjfyhtgsxsgoyotm.supabase.co\nVITE_SUPABASE_ANON_KEY=sb_publishable_vbSrcwIAy_9kac-HA1vUig_b6lPbtUD\nVITE_ROUTER_MODE=hash\n" > .env.production
           cat .env.production
           npm ci || npm install
           npm run build
